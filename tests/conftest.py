@@ -22,9 +22,12 @@ def browser():
 class App:
     """One fresh app page (no service worker, no stored build) with everything it logged."""
 
-    def __init__(self, browser, base_url, width, height, hash_="", service_workers="block"):
+    def __init__(self, browser, base_url, width, height, hash_="", service_workers="block", lang="en"):
         self.base = base_url
         self.ctx = browser.new_context(viewport={"width": width, "height": height}, service_workers=service_workers)
+        # Persian copy: the app starts in Persian; the English tests from upstream run with the EN switch on.
+        # Set only once, so the language button still works across reloads inside one test.
+        self.ctx.add_init_script(f"try {{ if (!localStorage.getItem('ms_codex_fa_v1_lang')) localStorage.setItem('ms_codex_fa_v1_lang', '{lang}'); }} catch (e) {{}}")
         self.page = self.ctx.new_page()
         self.errors, self.external = [], []
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)

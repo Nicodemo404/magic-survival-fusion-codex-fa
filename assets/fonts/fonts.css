@@ -17,3 +17,14 @@
   font-display: swap;
   src: url('./patrick-hand-latin-400.woff2') format('woff2');
 }
+
+/* Persian copy: Vazirmatn (variable, 400-700), Arabic-script subset only. The unicode-range makes the
+   browser use it just for Persian letters; Latin text keeps Inter / Patrick Hand. SIL OFL 1.1. */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./vazirmatn-arabic-var.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}

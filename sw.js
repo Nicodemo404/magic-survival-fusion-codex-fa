@@ -1,7 +1,7 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
 // Persian copy: 'ms-codex-fa-' matches only this app's caches; the English app on the same origin uses 'ms-codex-v'.
 const CACHE_PREFIX = 'ms-codex-fa-';
-const CACHE_NAME = 'ms-codex-fa-v09941-v1';
+const CACHE_NAME = 'ms-codex-fa-v09941-v2';
 
 const APP_SHELL = [
   './',
@@ -19,6 +19,10 @@ const APP_SHELL = [
   './js/tracker.js',
   './js/builds.js',
   './js/calc.js',
+  './js/i18n.js',
+  './js/i18n_fa.js',
+  './rtl.css',
+  './i18n.css',
   './manifest.json',
   './data/combinations_v09941.json',
   './data/filter_taxonomy_v09941.json',
@@ -30,6 +34,7 @@ const APP_SHELL = [
   './assets/fonts/fonts.css',
   './assets/fonts/inter-latin-var.woff2',
   './assets/fonts/patrick-hand-latin-400.woff2',
+  './assets/fonts/vazirmatn-arabic-var.woff2',
   './assets/ui/chalk-lg.svg',
   './assets/ui/chalk-sm.svg',
   './assets/ui/chalk-top.svg',

@@ -1,5 +1,17 @@
 # Magic Survival - Fusion Codex (v0.9941)
 
+> **Persian copy (`magic-survival-fusion-codex-fa`).** Personal Persian (RTL) version of the Fusion Codex, live at
+> https://nicodemo404.github.io/magic-survival-fusion-codex-fa/. It mirrors the English repo
+> (`upstream`) and adds only a translation layer, so English updates merge in with
+> `git fetch upstream && git merge upstream/main`:
+> - `js/i18n.js` translates the English UI in the DOM (text, placeholders, aria-labels, titles, toasts) from the
+>   dictionary `js/i18n_fa.js`, sets `<html lang="fa" dir="rtl">` and adds the `EN / فا` button. Game names, card text
+>   and short game tags stay English; strings with no entry simply stay English.
+> - `rtl.css` is generated from `styles.css` by `scripts/build_rtl_css.py` (re-run after every merge);
+>   `i18n.css` holds the Vazirmatn font stacks and the bidi rules.
+> - Own cache prefix `ms-codex-fa-` and storage keys `ms_codex_fa_v1_*` (same origin as the English app).
+> - Tests: the English tests run with the EN switch; `tests/test_i18n_fa.py` covers the Persian UI.
+
 An offline-first Progressive Web App (PWA) and interactive reference tool for Magic Survival v0.9941, built for the community on r/magic_survival. Covers all 63 verified combinations, including the 3 Magic Circle support combinations and Deus Ex Machina (Overmind + 3rd combination only).
 
 Hosted on GitHub Pages with zero external runtime dependencies, self-contained assets, and installable on Android and iOS.

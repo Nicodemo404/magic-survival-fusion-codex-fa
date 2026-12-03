@@ -1,5 +1,6 @@
 // Magic Survival — Fusion Codex (v0.9941): Event wiring and app bootstrap (entry point).
 
+import './i18n.js'; // Persian copy: translation layer + RTL, must run before anything renders
 import { STORAGE_KEYS, shouldShowInstallBanner, showToast, state } from './state.js';
 import { isRuleCombo, loadPersistedState, setDomainOfPower } from './build.js';
 import { observePinnedStrip, populateMagicDropdowns, renderAttributeChips, renderCombinations, renderFiltersDrawer, resetAllFilters, switchTab, updateDock } from './combinator.js';

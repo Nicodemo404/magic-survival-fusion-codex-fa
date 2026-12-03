@@ -1,0 +1,46 @@
+/* Persian copy: hand-made additions on top of styles.css and the generated rtl.css.
+   - Vazirmatn joins every font stack, so Persian letters use it and Latin text keeps Inter / Patrick Hand.
+   - Bidi: inline text and short text blocks resolve their own direction (like dir="auto"), so English
+     game names such as "Spirit (Familiar)" keep their brackets and "+" in place inside RTL lines.
+   - Fixes the generator does not do (transforms, background-position) and the language button. */
+
+:root {
+  --font-sans: 'Inter', 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Patrick Hand', 'Vazirmatn', 'Segoe Print', cursive;
+  --font-mono: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+}
+
+/* ---------- Bidi ---------- */
+[dir="rtl"] body { text-align: right; }
+
+/* Every element resolves its own direction from its first letter (like dir="auto"): English-only text
+   (game names, card text) stays LTR with its brackets, "+" and full stops in place. */
+[dir="rtl"] body * { unicode-bidi: plaintext; }
+/* Text the translation layer wrote in Persian is RTL even when it starts with an English name
+   ("Overmind + فقط اسلات سوم"); its English children keep resolving their own direction. */
+[dir="rtl"] [data-fa] { unicode-bidi: isolate; direction: rtl; }
+/* Number expressions ("0 / 169", "+15%", "3/3") stay left-to-right. */
+[dir="rtl"] [data-ltr], [dir="rtl"] [dir="ltr"] { unicode-bidi: isolate; direction: ltr; }
+/* Recipes read like the game card on every screen: Main + Material, left to right. */
+[dir="rtl"] .sheet-recipe { direction: ltr; }
+
+/* ---------- Generator gaps ---------- */
+[dir="rtl"] .magic-select { background-position: left 8px center; }
+[dir="rtl"] .toggle-switch input:checked + .toggle-slider:before { transform: translateX(-18px); }
+
+/* ---------- Language button (header, next to search) ---------- */
+.header-lang-btn {
+  position: absolute;
+  top: 8px;
+  right: 54px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: var(--text-muted, #b3b1a6);
+  font: 600 13px/1 var(--font-sans);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.header-lang-btn:hover, .header-lang-btn:focus-visible { color: var(--text, #f2f0e4); }
+[dir="rtl"] .header-lang-btn { right: auto; left: 54px; }
