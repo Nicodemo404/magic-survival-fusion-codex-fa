@@ -5,7 +5,7 @@ import { escapeHtml, showToast, state } from './state.js';
 import { getRarityClass, iconHtml } from './build.js';
 import { detailLink } from './details.js';
 
-const RUN_KEY = 'ms_codex_v1_run_artifacts';
+const RUN_KEY = 'ms_codex_fa_v1_run_artifacts';
 const MAGNUM_OPUS_ID = 'magnum_opus'; // in-game: "All Synergy Requirements are 1 Met."
 let owned = [];
 

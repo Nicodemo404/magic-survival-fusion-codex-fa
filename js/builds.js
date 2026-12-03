@@ -6,8 +6,8 @@ import { renderCombinations } from './combinator.js';
 import { detailLink } from './details.js';
 import { renderPlanner } from './planner.js';
 
-const BUILDS_KEY = 'ms_codex_v1_saved_builds';
-const RUN_SETUP_KEY = 'ms_codex_v1_run_setup';
+const BUILDS_KEY = 'ms_codex_fa_v1_saved_builds';
+const RUN_SETUP_KEY = 'ms_codex_fa_v1_run_setup';
 const MAX_BUILDS = 30;
 
 function readJson(key, fallback) {

@@ -1,17 +1,17 @@
 // Magic Survival — Fusion Codex (v0.9941): Constants, icons, escaping, mechanic highlighting, PWA detection, shared state and toasts.
 // --- Constants & Storage Keys ---
 const STORAGE_KEYS = {
-  PINNED: 'ms_codex_v1_pinned',
-  CHECKLIST: 'ms_codex_v1_checklist',
-  IOS_DISMISSED: 'ms_codex_v1_ios_dismissed',
-  INSTALL_DISMISSED: 'ms_codex_v1_install_dismissed',
-  INSTALLED: 'ms_codex_v1_installed',
-  DOMAIN_OF_POWER: 'ms_codex_v1_domain_of_power',
-  PLANNER_VIEW: 'ms_codex_v1_planner_view'
+  PINNED: 'ms_codex_fa_v1_pinned',
+  CHECKLIST: 'ms_codex_fa_v1_checklist',
+  IOS_DISMISSED: 'ms_codex_fa_v1_ios_dismissed',
+  INSTALL_DISMISSED: 'ms_codex_fa_v1_install_dismissed',
+  INSTALLED: 'ms_codex_fa_v1_installed',
+  DOMAIN_OF_POWER: 'ms_codex_fa_v1_domain_of_power',
+  PLANNER_VIEW: 'ms_codex_fa_v1_planner_view'
 };
 
-const CACHE_PREFIX = 'ms-codex-v'; // only this app's caches; the Persian copy on the same origin uses 'ms-codex-fa-'
-const CURRENT_CACHE_NAME = 'ms-codex-v09941-v25';
+const CACHE_PREFIX = 'ms-codex-fa-'; // Persian copy: only this app's caches; the English app on the same origin uses 'ms-codex-v'
+const CURRENT_CACHE_NAME = 'ms-codex-fa-v09941-v1';
 // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
 const APP_SHELL_ASSET_COUNT = 38;
 

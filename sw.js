@@ -1,7 +1,7 @@
 // Magic Survival — Fusion Codex (v0.9941) Service Worker
-// 'ms-codex-v' matches only this app's caches (ms-codex-v09941-vN); the Persian copy on the same origin uses 'ms-codex-fa-'.
-const CACHE_PREFIX = 'ms-codex-v';
-const CACHE_NAME = 'ms-codex-v09941-v25';
+// Persian copy: 'ms-codex-fa-' matches only this app's caches; the English app on the same origin uses 'ms-codex-v'.
+const CACHE_PREFIX = 'ms-codex-fa-';
+const CACHE_NAME = 'ms-codex-fa-v09941-v1';
 
 const APP_SHELL = [
   './',
