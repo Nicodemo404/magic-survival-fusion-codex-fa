@@ -72,3 +72,13 @@ def test_language_switch_round_trip(app):
     a.click("#btn-lang")
     a.page.wait_for_selector(".combo-card")
     assert a.js("document.documentElement.dir") == "rtl"
+
+
+def test_card_keywords_stay_english(app):
+    """Highlighted words inside card text (Size, Cooldown, Damage) are game text, not UI labels."""
+    a = app(lang="fa")
+    a.js("() => document.querySelector(\".combo-card[data-id='overmind']\").click()")
+    a.page.wait_for_timeout(400)
+    words = a.page.locator("#modal-content .mech-hl").all_inner_texts()
+    assert "Size" in words and "Cooldown" in words
+    assert not any(w in ("اندازه", "کول‌داون", "دمیج") for w in words)

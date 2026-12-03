@@ -11,6 +11,9 @@
 const NAME = "([A-Z][A-Za-z0-9'’.\\- ]+?)";
 
 export default {
+  // Selectors whose text is game text even when a piece matches a UI word (card keywords such as "Size").
+  skip: ['.mech-hl'],
+
   text: {
     // ---------- Header, tabs, install ----------
     'Magic Survival — Fusion Codex (v0.9941)': 'Magic Survival — Fusion Codex (فارسی)',
@@ -277,6 +280,25 @@ export default {
     'Copied shareable build URL to clipboard!': 'لینک بیلد کپی شد!',
     'In-run leveling checklist reset.': 'چک‌لیست لول‌آپ ران ریست شد.',
     'Run tracker cleared.': 'ترکر ران پاک شد.',
+    // ---------- Stat Sources & Stacking (community sheet explanations) ----------
+    'Base 100 + every source added together.': 'پایه 100 + همه‌ی منابع با هم جمع می‌شن.',
+    'Every source adds up (separate multiplier tag from ATK).': 'همه‌ی منابع با هم جمع می‌شن (تگ ضریب جدا از ATK).',
+    'Every source adds up.': 'همه‌ی منابع با هم جمع می‌شن.',
+    'Base 3% + every source added together.': 'پایه 3% + همه‌ی منابع با هم جمع می‌شن.',
+    'Base 200% + every source added together.': 'پایه 200% + همه‌ی منابع با هم جمع می‌شن.',
+    'Multiplicative: remaining cooldown = (1 - a) x (1 - b) x ... for every source.': 'ضربی: کول‌داون باقی‌مونده = (1 - a) x (1 - b) x ... برای همه‌ی منابع.',
+    'Multiplicative: enemy HP left = (1 - a) x (1 - b) x ...; Venom then raises the total reduction by x1.15. Damage multiplier = 1 / HP left.': 'ضربی: HP باقی‌مونده‌ی دشمن = (1 - a) x (1 - b) x ...؛ بعد Venom کل کاهش رو x1.15 می‌کنه. ضریب دمیج = 1 / HP باقی‌مونده.',
+    'Every source adds up; HP = 2 x total %.': 'همه‌ی منابع با هم جمع می‌شن؛ HP = 2 x جمع %.',
+    'Every source adds up, as % of Max HP per second.': 'همه‌ی منابع با هم جمع می‌شن، به‌صورت % از Max HP در هر ثانیه.',
+    'An orb heals 15% of Max HP; each source adds its % of that 15%.': 'هر گوی 15% از Max HP رو هیل می‌کنه؛ هر منبع % خودش رو از همون 15% اضافه می‌کنه.',
+    'Multiplicative: damage taken = (1 - a) x (1 - b) x ... for every source.': 'ضربی: دمیج دریافتی = (1 - a) x (1 - b) x ... برای همه‌ی منابع.',
+    'Base 100 + every source; Cloaking and Frenzy Rune are not shown on the stat screen.': 'پایه 100 + همه‌ی منابع؛ Cloaking و Frenzy Rune توی صفحه‌ی آمار نشون داده نمی‌شن.',
+    "Max value of every source per stat and how the stat stacks. Totals are the sheet's theoretical maximum with every source at once, not a reachable build. Green / Yellow Passive = normal / bonus passive levels; Research = Talents; DEM = Deus Ex Machina.":
+      'بیشترین مقدار هر منبع برای هر آمار و نحوه‌ی استک شدنش. جمع‌ها حداکثر تئوری شیت با همه‌ی منابع با هم هستن، نه یه بیلد واقعی. Green / Yellow Passive = لول‌های معمولی / بونوس پسیو؛ Research = تلنت‌ها؛ DEM = Deus Ex Machina.',
+    'unrealistic': 'غیرواقعی',
+    'Ultimates (unlocked after clearing City) need the combination active, the class and test subject tied to its primary magic, and character Lv.100 (community FAQ, Magic Survival Discord).':
+      'اولتیمیت‌ها (بعد از تموم کردن مپ City آنلاک می‌شن) این‌ها رو لازم دارن: ترکیب فعال، کلاس و سوژه‌ای که به جادوی اصلیش وصله، و کاراکتر Lv.100 (FAQ کامیونیتی، دیسکورد Magic Survival).',
+    'No matching artifacts or synergies.': 'آرتیفکت یا سینرژی‌ای پیدا نشد.',
     'is consumed': 'مصرف می‌شه',
     'is kept as a passive (not consumed)': 'به‌صورت پسیو می‌مونه (مصرف نمی‌شه)',
     '1% per full 3%': '1% به ازای هر 3% کامل',
@@ -339,6 +361,7 @@ export default {
     ['Loaded "(.+)" \\((\\d+)/(\\d+) slots\\)\\.', '«$1» لود شد ($2/$3 اسلات).'],
     ['Loaded "(.+)" \\((\\d+)/(\\d+) slots\\); (\\d+) combination\\(s\\) no longer valid were left out\\.', '«$1» لود شد ($2/$3 اسلات)؛ $4 ترکیب که دیگه معتبر نبود کنار گذاشته شد.'],
     ['Failed to refresh cache: (.+)', 'آپدیت کش نشد: $1'],
+    [`${NAME}: x([\\d.]+) on the total`, '$1: x$2 روی جمع کل'],
     [`Needs ${NAME} in your build and the (\\w+) combination slot\\. No Magic Combination is possible after it\\.`, '$1 باید توی بیلدت باشه و این ترکیب فقط توی اسلات $2 می‌شینه. بعدش دیگه هیچ ترکیبی ممکن نیست.'],
     [`Showing partners with zero shared magics for ${NAME}\\.`, 'ترکیب‌هایی که هیچ جادوی مشترکی با $1 ندارن.']
   ],

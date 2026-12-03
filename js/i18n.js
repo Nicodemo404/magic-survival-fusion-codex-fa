@@ -14,6 +14,8 @@ import FA from './i18n_fa.js';
 const LANG_KEY = 'ms_codex_fa_v1_lang';
 const ATTRS = ['placeholder', 'aria-label', 'title'];
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE', 'svg', 'SVG']);
+// Game text the app splits into pieces (e.g. highlighted words of a card, "<span class=mech-hl>Size</span>") is never translated.
+const SKIP_SELECTOR = ['[data-no-i18n]', 'svg', ...(FA.skip || [])].join(', ');
 
 function readLang() {
   try {
@@ -61,7 +63,7 @@ function translateString(s) {
 }
 
 function skipped(el) {
-  return !el || SKIP_TAGS.has(el.tagName) || el.closest('[data-no-i18n], svg');
+  return !el || SKIP_TAGS.has(el.tagName) || el.closest(SKIP_SELECTOR);
 }
 
 const PERSIAN = /[\u0600-\u06FF]/;

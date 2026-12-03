@@ -11,7 +11,7 @@ const STORAGE_KEYS = {
 };
 
 const CACHE_PREFIX = 'ms-codex-fa-'; // Persian copy: only this app's caches; the English app on the same origin uses 'ms-codex-v'
-const CURRENT_CACHE_NAME = 'ms-codex-fa-v09941-v2';
+const CURRENT_CACHE_NAME = 'ms-codex-fa-v09941-v3';
 // Must match the APP_SHELL list length in sw.js (each combination adds 1 thumb + 1 card on top).
 const APP_SHELL_ASSET_COUNT = 43;
 
